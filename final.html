@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RsAcademy — Mathematics Revolution • Udaipur Study Center</title>
+
+  <!-- Progressive Web App (PWA) & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#f59e0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RsAcademy" />
+  <link id="dynamicManifestLink" rel="manifest" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+
+  <!-- External Firebase SDKs (Loaded cleanly outside inline JavaScript) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    /* ==========================================================================
+       MODERN, BULLETPROOF CSS (Zero External CSS Dependencies)
+       ========================================================================== */
+    :root {
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --primary-light: #fef3c7;
+      --secondary: #1e293b;
+      --accent: #4f46e5;
+      --indigo: #4f46e5;
+      --indigo-light: #eef2ff;
+      --emerald: #10b981;
+      --emerald-light: #d1fae5;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --rose: #ef4444;
+      --rose-light: #fee2e2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Container */
+    .app-wrap {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px 56px;
+      flex: 1;
+    }
+
+    /* Navbar */
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .brand-logo-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-logo-slot img,
+    .brand-logo-slot svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-info h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-info p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      font-weight: 700;
+      border-color: #c7d2fe;
+    }
+
+    .nav-btn.active-admin {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-green { background: var(--emerald-light); color: #065f46; }
+    .badge-amber { background: var(--amber-light); color: #92400e; }
+    .badge-red { background: var(--rose-light); color: #991b1b; }
+    .badge-indigo { background: var(--indigo-light); color: #3730a3; }
+    .badge-slate { background: var(--surface-alt); color: var(--text-muted); }
+    .badge-teal { background: #ccfbf1; color: #0f766e; }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: var(--radius-sm); }
+    .btn-primary { background: var(--indigo); color: #ffffff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-amber { background: var(--primary); color: #111827; }
+    .btn-amber:hover { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover { background: #059669; }
+    .btn-soft-rose { background: var(--rose-light); color: #991b1b; }
+    .btn-soft-rose:hover { background: #fecaca; }
+    .btn-outline { background: #ffffff; border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    /* Inputs, Selects, Forms */
+    .field-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 160px; }
+    .field-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .input, .select, textarea {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+      width: 100%;
+    }
+    .input:focus, .select:focus, textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
+
+    /* Subject pill selectors */
+    .subject-pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .subject-pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .subject-pill-label input[type="checkbox"] { accent-color: var(--indigo); cursor: pointer; }
+    .subject-pill-label:has(input:checked) {
+      background: var(--indigo-light);
+      border-color: var(--indigo);
+      color: var(--indigo);
+      font-weight: 700;
+    }
+
+    /* Autocomplete Box */
+    .autocomplete-wrap { position: relative; width: 100%; }
+    .autocomplete-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+    }
+    .autocomplete-item {
+      padding: 8px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover { background: var(--surface-alt); }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: #ffffff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { background: var(--surface-alt); padding: 10px 14px; font-weight: 700; color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafafa; }
+
+    /* Attendance Toggle Buttons */
+    .toggle-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-full); overflow: hidden; background: #ffffff; }
+    .toggle-pill {
+      padding: 4px 10px;
+      border: none;
+      background: transparent;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-pill.active-green { background: var(--emerald); color: #ffffff; }
+    .toggle-pill.active-amber { background: var(--amber); color: #111827; }
+    .toggle-pill.active-red { background: var(--rose); color: #ffffff; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      position: relative;
+    }
+
+    /* Sub Tabs */
+    .subtabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .subtab-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .subtab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .subtab-btn.active { background: var(--indigo); color: #ffffff; }
+
+    /* Growth Chart SVG */
+    .chart-container {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    .chart-container svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* Fee Management & Invoice Styles */
+    .split-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      display: flex;
+    }
+    .split-bar-cash {
+      height: 100%;
+      background: var(--emerald);
+      transition: width 0.3s ease;
+    }
+    .split-bar-upi {
+      height: 100%;
+      background: var(--indigo);
+      transition: width 0.3s ease;
+    }
+
+    /* Toast Notification (Centered in Middle of Screen) */
+    #toastNotice {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      background: var(--secondary);
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: var(--radius-lg);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 20px 35px -5px rgba(15, 23, 42, 0.35), 0 8px 15px -6px rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: min(90vw, 400px);
+      text-align: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toastNotice.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Helpers */
+    .hidden { display: none !important; }
+    .font-bold { font-weight: 700; }
+    .text-sm { font-size: 0.82rem; }
+    .text-xs { font-size: 0.74rem; }
+    .text-muted { color: var(--text-muted); }
+    .text-light { color: var(--text-light); }
+    .item-box { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: #ffffff; }
+    .notice-box { border-left: 4px solid var(--amber); background: #fffdf5; }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* Mobile App Navigation Bar */
+    .mobile-app-bar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 88px;
+      }
+      .nav-links .nav-btn {
+        display: none;
+      }
+      .mobile-app-bar {
+        display: flex;
+        width: 100%;
+        background: #f8fafc;
+        border-top: 1px solid var(--border);
+        justify-content: space-around;
+        gap: 4px;
+        padding: 6px 10px;
+      }
+      .mobile-tab {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: transparent;
+        border: none;
+        border-radius: var(--radius-md);
+        color: var(--text-muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 6px 4px;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.15s ease;
+      }
+      .mobile-tab .m-icon {
+        font-size: 1.1rem;
+        line-height: 1.1;
+      }
+      .mobile-tab.active {
+        color: var(--indigo);
+        background: var(--indigo-light);
+      }
+      .mobile-tab .m-badge {
+        position: absolute;
+        top: 2px;
+        right: 16%;
+        background: var(--rose);
+        color: #ffffff;
+        font-size: 0.62rem;
+        font-weight: 800;
+        padding: 1px 5px;
+        border-radius: var(--radius-full);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====================================================================
+       NAVBAR
+       ==================================================================== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand" id="brandNavHome">
+        <div class="brand-logo-slot"></div>
+        <div class="brand-info">
+          <h1 id="navPortalName">RsAcademy</h1>
+          <p id="navTagline">Mathematics Revolution • Udaipur Study Center</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button type="button" class="nav-btn active" id="btnNavParent">👨‍👩‍👧 Parent Portal</button>
+        <button type="button" class="nav-btn" id="btnNavStudent">🎓 Student Portal</button>
+        <button type="button" class="nav-btn" id="btnNavUpdate">📝 Update / Register</button>
+        <button type="button" class="nav-btn active-admin" id="btnNavAdmin">
+          <span id="navAdminBtnLabel">Teacher Admin</span>
+          <span id="adminPendingBadge" class="badge badge-red hidden">0</span>
+        </button>
+        <button type="button" class="btn btn-amber btn-sm" id="btnInstallApp" title="Install RsAcademy as an App on your Phone or PC">📲 Install App</button>
+
+        <!-- Current User Status & Cloud Badge -->
+        <div id="navUserBadge" class="row hidden" style="margin-left:4px;">
+          <span class="badge badge-amber" id="navUserName">Owner</span>
+          <button type="button" id="navLogoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+        <span id="cloudStatusBadge" class="badge badge-green" title="Connected to Google Firebase Cloud Storage">☁️ Cloud Synced</span>
+      </div>
+    </div>
+
+    <!-- MOBILE APP STICKY TOP NAVIGATION BAR (Clear of Bottom-Right Netlify Badge) -->
+    <nav class="mobile-app-bar" aria-label="Mobile App Navigation">
+      <button type="button" class="mobile-tab active" id="mNavParent">
+        <span class="m-icon">👨‍👩‍👧</span>
+        <span>Parent</span>
+      </button>
+      <button type="button" class="mobile-tab" id="mNavStudent">
+        <span class="m-icon">🎓</span>
+        <span>Student</span>
+      </button>
+      <button type="button" class="mobile-tab" id="mNavUpdate">
+        <span class="m-icon">📝</span>
+        <span>Register</span>
+      </button>
+      <button type="button" class="mobile-tab" id="mNavAdmin">
+        <span class="m-icon">🔐</span>
+        <span id="mNavAdminLabel">Admin</span>
+        <span id="mAdminPendingBadge" class="m-badge hidden">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ====================================================================
+       MAIN APPLICATION VIEWS
+       ==================================================================== -->
+  <main class="app-wrap">
+
+    <!-- ==================================================================
+         VIEW 1: PARENT PORTAL
+         ================================================================== -->
+    <section id="viewParent" class="stack">
+      <div class="card" style="background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%); border-color: #fde68a;">
+        <div class="row-between">
+          <div>
+            <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:4px;">Child Academic Growth &amp; Attendance Tracker</h2>
+            <p class="text-sm text-muted">Select your child's class and name or search by Student ID to view attendance, homework checks, and exam scores.</p>
+          </div>
+          <span class="badge badge-amber" style="font-size:0.8rem; padding:4px 10px;">Parent Gateway</span>
+        </div>
+
+        <!-- Student Selector Row -->
+        <div class="row" style="margin-top:16px;">
+          <div class="field-group" style="max-width:180px;">
+            <label class="field-label">Filter Class</label>
+            <select id="parentClassFilter" class="select class-filter-select"></select>
+          </div>
+          <div class="field-group autocomplete-wrap" style="flex:2;">
+            <label class="field-label">Search Student Name or ID</label>
+            <input type="text" id="parentSearchInput" class="input" placeholder="Type name (e.g. Anupama) or ID (e.g. RSA-701)..." autocomplete="off" />
+            <div id="parentAutocompleteMenu" class="autocomplete-menu"></div>
+          </div>
+          <div class="field-group" style="flex:1.5;">
+            <label class="field-label">Or Pick From List</label>
+            <select id="parentStudentSelect" class="select"></select>
+          </div>
+          <button type="button" id="btnParentViewReport" class="btn btn-amber" style="align-self:flex-end;">View Report</button>
+        </div>
+
+        <!-- Quick chips -->
+        <div class="row" style="margin-top:12px; gap:6px;" id="parentQuickChips"></div>
+      </div>
+
+      <!-- Parent Invoice & Receipt Direct Tracker (RSA-YYYYMMDD-NNN) -->
+      <div class="card" style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-color: #a7f3d0;">
+        <div class="row-between">
+          <div>
+            <div class="row" style="gap:8px; margin-bottom:2px;">
+              <h3 style="font-size:1.05rem; font-weight:800;">🧾 Track &amp; Download Fee Invoice / Receipt</h3>
+              <span class="badge badge-green">Instant PDF</span>
+            </div>
+            <p class="text-xs text-muted">Enter your unique Invoice / Receipt ID (starting with <strong>RSA-Date-Serial</strong>, e.g., <code>RSA-20261209-001</code>) to view and download your PDF bill.</p>
+          </div>
+          <div class="row" style="flex:1; max-width:440px;">
+            <input type="text" id="parentInvoiceLookupInput" class="input" placeholder="Enter Invoice ID (e.g. RSA-20261209-001)..." style="text-transform:uppercase;" />
+            <button type="button" id="btnLookupInvoice" class="btn btn-emerald">Find Invoice</button>
+          </div>
+        </div>
+        <div id="parentInvoiceLookupResult" class="hidden" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- Parent Report Empty State -->
+      <div id="parentReportEmpty" class="card" style="text-align:center; padding: 36px 20px;">
+        <h3 style="margin-bottom:6px;">Select a Student to View Report</h3>
+        <p class="text-sm text-muted">Pick a student from the dropdown or click any of the student buttons above.</p>
+      </div>
+
+      <!-- Live Student Report Content -->
+      <div id="parentReportContent" class="stack hidden">
+        <!-- Student Info Header -->
+        <div class="card row-between">
+          <div>
+            <div class="row" style="gap:8px; margin-bottom:4px;">
+              <h2 id="pStuName" style="font-size:1.3rem; font-weight:800;">STUDENT NAME</h2>
+              <span id="pStuIdBadge" class="badge badge-indigo">RSA-701</span>
+              <span id="pStuClassBadge" class="badge badge-amber">Class 7</span>
+            </div>
+            <p class="text-sm text-muted" id="pStuMeta">Parent: — • School: —</p>
+            <div class="row" style="margin-top:6px; gap:4px;" id="pStuSubjectsList"></div>
+          </div>
+          <button type="button" id="btnParentRequestUpdate" class="btn btn-outline btn-sm">Request Profile Update</button>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid-4">
+          <div class="card">
+            <span class="text-xs font-bold text-muted">ATTENDANCE</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem;" id="pKpiAtt">0%</span>
+              <span class="badge badge-green">Classes</span>
+            </div>
+            <p class="text-xs text-muted" id="pKpiAttSub" style="margin-top:4px;">0 / 0 attended</p>
+          </div>
+
+          <div class="card">
+            <span class="text-xs font-bold text-muted">HOMEWORK COMPLETION</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem;" id="pKpiHw">0%</span>
+              <span class="badge badge-indigo">Consistency</span>
+            </div>
+            <p class="text-xs text-muted" id="pKpiHwSub" style="margin-top:4px;">0 / 0 completed</p>
+          </div>
+
+          <div class="card">
+            <span class="text-xs font-bold text-muted">AVERAGE TEST SCORE</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem;" id="pKpiTest">—</span>
+              <span class="badge badge-amber">Academic</span>
+            </div>
+            <p class="text-xs text-muted" id="pKpiTestSub" style="margin-top:4px;">0 tests recorded</p>
+          </div>
+
+          <div class="card">
+            <span class="text-xs font-bold text-muted">LATEST TEACHER REMARK</span>
+            <p class="text-sm font-bold" id="pKpiRemark" style="margin-top:6px; color:var(--text);">No remarks yet</p>
+            <p class="text-xs text-muted" id="pKpiRemarkDate" style="margin-top:2px;">—</p>
+          </div>
+        </div>
+
+        <!-- Academic Growth Chart -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">Academic Score Trend (Tests Timeline)</h3>
+              <p class="text-xs text-muted">Percentage scored in chapter tests over time.</p>
+            </div>
+            <span class="badge badge-indigo">Exam Progress</span>
+          </div>
+          <div class="chart-container" id="parentGrowthChart"></div>
+        </div>
+
+        <!-- Attendance & Test Scores Logs -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <h3 style="font-size:1.02rem; font-weight:800;">Attendance &amp; Homework Log</h3>
+              <select id="pAttSubjectFilter" class="select" style="width:auto; padding:4px 8px; font-size:0.76rem;">
+                <option value="All">All Subjects</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Attendance</th>
+                    <th>Homework</th>
+                  </tr>
+                </thead>
+                <tbody id="parentAttTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <h3 style="font-size:1.02rem; font-weight:800;">Chapter Tests &amp; Teacher Notes</h3>
+              <select id="pTestSubjectFilter" class="select" style="width:auto; padding:4px 8px; font-size:0.76rem;">
+                <option value="All">All Subjects</option>
+              </select>
+            </div>
+            <div id="parentTestsList" class="stack" style="gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- Student Fee Invoices & Receipts History in Parent Portal -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 style="font-size:1.02rem; font-weight:800;">💳 Tuition Fee Invoices &amp; Payment Receipts</h3>
+              <p class="text-xs text-muted">Click any invoice ID to inspect or download your official RsAcademy PDF receipt.</p>
+            </div>
+            <span id="pFeeSummaryBadge" class="badge badge-green">No Dues</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice / Receipt ID</th>
+                  <th>Billing Month</th>
+                  <th>Total Fee</th>
+                  <th>Paid Amount</th>
+                  <th>Balance Due</th>
+                  <th>Mode &amp; Date</th>
+                  <th>Status</th>
+                  <th>PDF Bill</th>
+                </tr>
+              </thead>
+              <tbody id="parentFeeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: STUDENT PORTAL
+         ================================================================== -->
+    <section id="viewStudent" class="stack hidden">
+      <div class="card" style="background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); border-color: #c7d2fe;">
+        <div class="row-between">
+          <div>
+            <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:4px;">Student Portal — RsAcademy</h2>
+            <p class="text-sm text-muted">Check your assigned homework, download study worksheets, and review upcoming tests.</p>
+          </div>
+          <span class="badge badge-indigo" style="font-size:0.8rem; padding:4px 10px;">Student Dashboard</span>
+        </div>
+
+        <div class="row" style="margin-top:16px;">
+          <div class="field-group" style="max-width:180px;">
+            <label class="field-label">My Class</label>
+            <select id="studentClassFilter" class="select class-filter-select"></select>
+          </div>
+          <div class="field-group autocomplete-wrap" style="flex:2;">
+            <label class="field-label">Search My Name or ID</label>
+            <input type="text" id="studentSearchInput" class="input" placeholder="Type your name or Student ID..." autocomplete="off" />
+            <div id="studentAutocompleteMenu" class="autocomplete-menu"></div>
+          </div>
+          <div class="field-group" style="flex:1.5;">
+            <label class="field-label">Or Pick My Name</label>
+            <select id="studentNameSelect" class="select"></select>
+          </div>
+          <button type="button" id="btnStudentOpenDashboard" class="btn btn-primary" style="align-self:flex-end;">Open My Portal</button>
+        </div>
+      </div>
+
+      <!-- Student Portal Empty State -->
+      <div id="studentPortalEmpty" class="card" style="text-align:center; padding: 36px 20px;">
+        <h3 style="margin-bottom:6px;">Select Your Student Profile</h3>
+        <p class="text-sm text-muted">Pick your name from above to open your personal study dashboard.</p>
+      </div>
+
+      <!-- Live Student Portal Dashboard -->
+      <div id="studentPortalContent" class="stack hidden">
+        <div class="card row-between" style="background:#f8fafc; border-color:#cbd5e1;">
+          <div>
+            <h2 id="sWelcomeName" style="font-size:1.3rem; font-weight:800;">Welcome, Student!</h2>
+            <p class="text-sm text-muted" id="sWelcomeMeta">ID: — • Class: —</p>
+            <div class="row" style="margin-top:6px; gap:4px;" id="sWelcomeSubjects"></div>
+          </div>
+          <button type="button" id="btnStudentGoUpdate" class="btn btn-primary btn-sm">Update My Details</button>
+        </div>
+
+        <!-- Notices & Homework Row -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:12px;">📢 Academy Notices</h3>
+            <div id="sNoticesList" class="stack" style="gap:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:12px;">📚 Assigned Homework</h3>
+            <div id="sHomeworkList" class="stack" style="gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- Study Materials & Upcoming Tests -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:12px;">📑 Downloadable Notes &amp; Worksheets</h3>
+            <div id="sMaterialsList" class="stack" style="gap:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:12px;">🗓️ Upcoming Tests &amp; Syllabus</h3>
+            <div id="sUpcomingTestsList" class="stack" style="gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- Student Personal Growth & History -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:12px;">My Academic Test Trend</h3>
+            <div class="chart-container" id="studentGrowthChart"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:12px;">Recent Homework Check History</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Attendance</th>
+                    <th>Homework Status</th>
+                  </tr>
+                </thead>
+                <tbody id="sHwHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: UPDATE DETAILS & NEW REGISTRATION
+         ================================================================== -->
+    <section id="viewUpdate" class="stack hidden">
+      <div class="card">
+        <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:4px;">Student Self-Service &amp; Registrations</h2>
+        <p class="text-sm text-muted">Update your existing student profile or register as a new student or faculty member. Submissions require Teacher Admin approval.</p>
+
+        <div class="subtabs" style="margin-top:16px;">
+          <button type="button" class="subtab-btn active" id="tabBtnUpdExisting">Update Existing Student</button>
+          <button type="button" class="subtab-btn" id="tabBtnRegNew">Register New Student</button>
+          <button type="button" class="subtab-btn" id="tabBtnRegTeacher">Teacher Registration</button>
+          <button type="button" class="subtab-btn" id="tabBtnUpdTeacher">Update Teacher Profile</button>
+        </div>
+
+        <!-- SUBTAB 1: UPDATE EXISTING -->
+        <div id="panelUpdExisting" class="stack">
+          <div class="row">
+            <div class="field-group" style="max-width:180px;">
+              <label class="field-label">Filter Class</label>
+              <select id="updClassFilter" class="select class-filter-select"></select>
+            </div>
+            <div class="field-group" style="flex:2;">
+              <label class="field-label">Select Your Name</label>
+              <select id="updStudentSelect" class="select"></select>
+            </div>
+          </div>
+
+          <div id="updExistingFormCard" class="card hidden" style="border-color:#cbd5e1; background:#f8fafc;">
+            <div class="row-between" style="margin-bottom:14px;">
+              <h3 style="font-size:1.05rem; font-weight:800;">Fill Your Updated Details</h3>
+              <span id="updSelectedIdBadge" class="badge badge-indigo">RSA-701</span>
+            </div>
+            <form id="formUpdateExisting" class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Full Name</label>
+                <input type="text" id="updName" class="input" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Parent / Guardian Name</label>
+                <input type="text" id="updParentName" class="input" placeholder="e.g. Mr. Rajesh Das" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Parent WhatsApp (with 91)</label>
+                <input type="tel" id="updParentWa" class="input" placeholder="e.g. 919876543210" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Student Phone (Optional)</label>
+                <input type="tel" id="updStuPhone" class="input" placeholder="e.g. 9876543210" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">School Name</label>
+                <input type="text" id="updSchool" class="input" placeholder="e.g. Udaipur English Medium School" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Date of Birth</label>
+                <input type="date" id="updDob" class="input" />
+              </div>
+              <div class="field-group" style="grid-column:1/-1;">
+                <label class="field-label">Enrolled Subjects at RsAcademy *</label>
+                <div id="updSubjectsCheckboxes" class="subject-pill-group"></div>
+              </div>
+              <div class="field-group" style="grid-column:1/-1;">
+                <label class="field-label">Home Address</label>
+                <input type="text" id="updAddress" class="input" placeholder="Enter your full residential address" />
+              </div>
+              <div style="grid-column:1/-1; display:flex; justify-content:flex-end; margin-top:6px;">
+                <button type="submit" class="btn btn-primary">Submit for Admin Approval</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: REGISTER NEW STUDENT -->
+        <div id="panelRegNew" class="card hidden" style="border-color:#a7f3d0; background:#f0fdf4;">
+          <div style="margin-bottom:14px;">
+            <span class="badge badge-green" style="margin-bottom:4px;">NEW ADMISSION</span>
+            <h3 style="font-size:1.05rem; font-weight:800;">Register as a New Student</h3>
+            <p class="text-xs text-muted">Once approved by the Teacher Admin, an official RsAcademy Student ID is generated automatically.</p>
+          </div>
+          <form id="formRegisterNew" class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Class *</label>
+              <select id="regClass" class="select class-only-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Student Full Name *</label>
+              <input type="text" id="regName" class="input" required placeholder="e.g. ROHIT DEBNATH" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Parent / Guardian Name *</label>
+              <input type="text" id="regParentName" class="input" required placeholder="e.g. Mr. Tapas Debnath" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Parent WhatsApp (with 91) *</label>
+              <input type="tel" id="regParentWa" class="input" required placeholder="e.g. 919876543210" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Student Phone (Optional)</label>
+              <input type="tel" id="regStuPhone" class="input" placeholder="e.g. 9876543210" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">School Name *</label>
+              <input type="text" id="regSchool" class="input" required placeholder="e.g. Udaipur English Medium School" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Date of Birth</label>
+              <input type="date" id="regDob" class="input" />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Enrolled Subjects * (Select at least 1)</label>
+              <div id="regSubjectsCheckboxes" class="subject-pill-group"></div>
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Residential Address</label>
+              <input type="text" id="regAddress" class="input" placeholder="Enter home address" />
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end; margin-top:6px;">
+              <button type="submit" class="btn btn-emerald">Submit New Admission</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUBTAB 3: TEACHER REGISTRATION -->
+        <div id="panelRegTeacher" class="card hidden" style="border-color:#fde68a; background:#fffbeb;">
+          <div style="margin-bottom:14px;">
+            <span class="badge badge-amber" style="margin-bottom:4px;">FACULTY ONBOARDING</span>
+            <h3 style="font-size:1.05rem; font-weight:800;">Register as a Subject Teacher</h3>
+            <p class="text-xs text-muted">Join the RsAcademy teaching team. You can choose one or multiple subjects. The owner verifies your account and configures permissions.</p>
+          </div>
+          <form id="formRegisterTeacher" class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Teacher Full Name *</label>
+              <input type="text" id="tRegName" class="input" required placeholder="e.g. Amit Sharma" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">WhatsApp Number (with 91) *</label>
+              <input type="tel" id="tRegWa" class="input" required placeholder="e.g. 919876543210" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Create Login ID *</label>
+              <input type="text" id="tRegId" class="input" required placeholder="e.g. T-AMIT" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Create Password *</label>
+              <input type="password" id="tRegPass" class="input" required placeholder="Choose a password" />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Assigned Classes * (Select one or multiple)</label>
+              <div id="tRegClassesCheckboxes" class="subject-pill-group"></div>
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Teaching Subjects * (Select one or multiple)</label>
+              <div id="tRegSubjectsCheckboxes" class="subject-pill-group"></div>
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end; margin-top:6px;">
+              <button type="submit" class="btn btn-primary">Submit Faculty Application</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUBTAB 4: UPDATE TEACHER DETAILS -->
+        <div id="panelUpdTeacher" class="card hidden" style="border-color:#fde68a; background:#fffbeb;">
+          <div style="margin-bottom:14px;">
+            <span class="badge badge-indigo" style="margin-bottom:4px;">FACULTY PROFILE UPDATE</span>
+            <h3 style="font-size:1.05rem; font-weight:800;">Modify Teacher Details &amp; Subjects</h3>
+            <p class="text-xs text-muted">Select your faculty profile, update your contact, assigned classes, or subjects. The Owner reviews and applies changes.</p>
+          </div>
+
+          <div class="row" style="margin-bottom:14px;">
+            <div class="field-group" style="flex:2;">
+              <label class="field-label">Select Your Faculty Profile *</label>
+              <select id="tUpdSelect" class="select"></select>
+            </div>
+          </div>
+
+          <form id="formUpdateTeacher" class="grid-2 hidden">
+            <div class="field-group">
+              <label class="field-label">Teacher Full Name *</label>
+              <input type="text" id="tUpdName" class="input" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">WhatsApp Number (with 91) *</label>
+              <input type="tel" id="tUpdWa" class="input" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Faculty Login ID</label>
+              <input type="text" id="tUpdLoginId" class="input" disabled style="background:#f1f5f9;" />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Assigned Classes * (Select one or multiple)</label>
+              <div id="tUpdClassesCheckboxes" class="subject-pill-group"></div>
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Teaching Subjects * (Select one or multiple)</label>
+              <div id="tUpdSubjectsCheckboxes" class="subject-pill-group"></div>
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end; margin-top:6px;">
+              <button type="submit" class="btn btn-primary">Submit Update Request for Owner Approval</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Status Tracking Box for Requests -->
+        <div class="card" style="margin-top:16px;">
+          <div class="row-between" style="margin-bottom:10px;">
+            <h3 style="font-size:0.95rem; font-weight:800;">Check Your Application Status</h3>
+            <input type="text" id="reqStatusSearch" class="input" placeholder="Search by your name or ID..." style="max-width:240px; font-size:0.8rem;" />
+          </div>
+          <div id="publicRequestsList" class="stack" style="gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 4: TEACHER ADMIN DASHBOARD
+         ================================================================== -->
+    <section id="viewAdmin" class="stack hidden">
+      <!-- Role & Access Scope Banner -->
+      <div id="facultyScopeBanner" class="card row-between" style="padding:12px 18px; background:linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); border-color:#c7d2fe;">
+        <div class="row" style="gap:8px;">
+          <span id="scopeRoleIcon" style="font-size:1.2rem;">👑</span>
+          <div>
+            <div class="font-bold text-sm" id="scopeRoleTitle">Owner Full Access Mode</div>
+            <div class="text-xs text-muted" id="scopeRoleDetails">Managing all classes (Class 6–12), all subjects, faculty permissions, and approvals.</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;" id="scopeBadgesWrap">
+          <span class="badge badge-indigo">All Classes</span>
+          <span class="badge badge-teal">All Subjects</span>
+          <span class="badge badge-green">Approvals Allowed</span>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" id="tabBtnAtt">📅 Attendance &amp; Homework</button>
+        <button type="button" class="subtab-btn" id="tabBtnTests">📊 Tests &amp; Marks</button>
+        <button type="button" class="subtab-btn" id="tabBtnStudents">👥 Manage Students</button>
+        <button type="button" class="subtab-btn" id="tabBtnContent">📁 Student Content Portal</button>
+        <button type="button" class="subtab-btn" id="tabBtnApprovals">
+          <span>🔔 Approval Requests</span>
+          <span id="tabPendingBadge" class="badge badge-red hidden">0</span>
+        </button>
+        <button type="button" class="subtab-btn hidden" id="tabBtnFees">💰 Fee Management</button>
+        <button type="button" class="subtab-btn" id="tabBtnReports">📥 Reports &amp; Exports</button>
+        <button type="button" class="subtab-btn" id="tabBtnTeachers">👨‍🏫 Teachers &amp; Permissions</button>
+        <button type="button" class="subtab-btn" id="tabBtnSettings">⚙️ Settings</button>
+      </div>
+
+      <!-- ADMIN TAB 1: ATTENDANCE & HOMEWORK -->
+      <div id="adminTab-attendance" class="card stack">
+        <div class="row-between">
+          <div class="row">
+            <div class="field-group">
+              <label class="field-label">Date</label>
+              <input type="date" id="attDateInput" class="input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Filter Class</label>
+              <select id="attClassFilter" class="select class-filter-select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Teaching Subject *</label>
+              <select id="attSubjectFilter" class="select" style="min-width:160px; font-weight:700; border-color:var(--indigo);"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Search Student</label>
+              <input type="text" id="attSearchInput" class="input" placeholder="Search name or ID..." style="min-width:170px;" />
+            </div>
+          </div>
+          <div class="row" style="align-self:flex-end;">
+            <button type="button" id="btnOpenBulkWa" class="btn btn-emerald btn-sm">💬 Bulk WhatsApp Messages</button>
+            <button type="button" id="btnExportAttExcel" class="btn btn-outline btn-sm">📥 Excel</button>
+            <button type="button" id="btnPrintAttPdf" class="btn btn-outline btn-sm">🖨️ PDF Report</button>
+            <button type="button" id="btnClearDayAttendance" class="btn btn-soft-rose btn-sm">🗑️ Clear Day's Records</button>
+            <button type="button" id="btnMarkAllPresent" class="btn btn-outline btn-sm">Mark All Present</button>
+            <button type="button" id="btnSaveAttendance" class="btn btn-primary">Save All</button>
+          </div>
+        </div>
+
+        <!-- Subject Banner -->
+        <div class="row-between" style="background:var(--indigo-light); border:1px solid #c7d2fe; border-radius:var(--radius-md); padding:8px 14px;">
+          <div class="row" style="gap:8px;">
+            <span style="font-size:1.1rem;">📚</span>
+            <span class="text-xs font-bold" id="attSubjectBannerText" style="color:var(--indigo);">Showing students enrolled in Mathematics</span>
+          </div>
+          <span id="attEnrolledCountBadge" class="badge badge-indigo">0 Enrolled</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Enrolled Subjects</th>
+                <th>Attendance</th>
+                <th>Homework</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminAttTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: TESTS & MARKS -->
+      <div id="adminTab-tests" class="stack hidden">
+        <div class="card">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:12px;">Record New Test Score</h3>
+          <form id="formAddTest" class="grid-3">
+            <div class="field-group">
+              <label class="field-label">Filter Class</label>
+              <select id="testClassFilter" class="select class-filter-select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Subject *</label>
+              <select id="testSubjectSelect" class="select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Student (Enrolled in Subject) *</label>
+              <select id="testStudentSelect" class="select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Test Date *</label>
+              <input type="date" id="testDateInput" class="input" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Chapter / Test Name *</label>
+              <input type="text" id="testChapterInput" class="input" required placeholder="e.g. Quadratic Equations" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Marks Obtained *</label>
+              <input type="number" id="testScoreInput" class="input" required min="0" step="0.5" placeholder="e.g. 45" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Max Marks *</label>
+              <input type="number" id="testMaxInput" class="input" required min="1" step="0.5" value="50" />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Teacher Remark</label>
+              <input type="text" id="testRemarkInput" class="input" placeholder="e.g. Excellent speed, improve handwriting." />
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Save Test Score</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <h3 style="font-size:1.05rem; font-weight:800; margin:0;">Recorded Test Scores</h3>
+            <div class="row">
+              <button type="button" id="btnExportTestsExcel" class="btn btn-outline btn-sm">📥 Excel</button>
+              <button type="button" id="btnPrintTestsPdf" class="btn btn-outline btn-sm">🖨️ PDF Report</button>
+              <select id="testListSubjectFilter" class="select" style="width:auto; font-size:0.84rem;"></select>
+              <input type="text" id="testSearchInput" class="input" style="max-width:200px;" placeholder="Search test or student..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Student</th>
+                  <th>Subject</th>
+                  <th>Chapter / Test</th>
+                  <th>Score</th>
+                  <th>Remark</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminTestsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: MANAGE STUDENTS -->
+      <div id="adminTab-students" class="stack hidden">
+        <div id="addEditStudentCard" class="card">
+          <div class="row-between" style="margin-bottom:14px;">
+            <h3 style="font-size:1.05rem; font-weight:800;" id="stuFormHeading">Add New Student</h3>
+            <button type="button" id="btnCancelEditStudent" class="btn btn-outline btn-sm hidden">Cancel Edit</button>
+          </div>
+          <form id="formManageStudent" class="grid-3">
+            <input type="hidden" id="editStudentOriginalId" value="" />
+            <div class="field-group">
+              <label class="field-label">Student ID (Auto if blank)</label>
+              <input type="text" id="mStuId" class="input" placeholder="e.g. RSA-713" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Student Full Name *</label>
+              <input type="text" id="mStuName" class="input" required placeholder="e.g. ROHIT DEBNATH" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Class *</label>
+              <select id="mStuClass" class="select class-only-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Parent / Guardian Name</label>
+              <input type="text" id="mStuParent" class="input" placeholder="e.g. Mr. Tapas Debnath" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Parent WhatsApp (with 91)</label>
+              <input type="tel" id="mStuWa" class="input" placeholder="e.g. 919876543210" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">School Name</label>
+              <input type="text" id="mStuSchool" class="input" placeholder="e.g. Udaipur English Medium" />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Enrolled Subjects *</label>
+              <div id="mStuSubjectsCheckboxes" class="subject-pill-group"></div>
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end;">
+              <button type="submit" id="btnSaveStudent" class="btn btn-primary">+ Add Student</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <h3 style="font-size:1.05rem; font-weight:800; margin:0;">Student Roster (<span id="rosterCount">0</span>)</h3>
+            <div class="row">
+              <button type="button" id="btnExportStudentsExcel" class="btn btn-outline btn-sm">📥 Excel Roster</button>
+              <select id="manageClassFilter" class="select class-filter-select" style="width:auto;"></select>
+              <select id="manageSubjectFilter" class="select" style="width:auto;"></select>
+              <input type="text" id="manageSearchInput" class="input" style="max-width:200px;" placeholder="Search Name or ID..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>Enrolled Subjects</th>
+                  <th>Parent &amp; WhatsApp</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: STUDENT PORTAL CONTENT -->
+      <div id="adminTab-content" class="stack hidden">
+        <div class="card">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:12px;">Post Content to Student Portal</h3>
+          <form id="formAddContent" class="grid-3">
+            <div class="field-group">
+              <label class="field-label">Content Type *</label>
+              <select id="cntType" class="select" required>
+                <option value="notice">📢 General Notice</option>
+                <option value="homework">📚 Homework Assignment</option>
+                <option value="material">📑 Study Material / Notes</option>
+                <option value="upcoming_test">🗓️ Upcoming Test &amp; Syllabus</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Target Class *</label>
+              <select id="cntClass" class="select class-filter-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Title / Heading *</label>
+              <input type="text" id="cntTitle" class="input" required placeholder="e.g. Chapter 4 Practice Set" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Due Date / Test Date</label>
+              <input type="date" id="cntDate" class="input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">External Web Link (Optional)</label>
+              <input type="url" id="cntLink" class="input" placeholder="https://..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Attach File (PDF or Image)</label>
+              <input type="file" id="cntFileInput" class="input" accept="application/pdf,image/*" />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Description / Instructions</label>
+              <textarea id="cntDesc" rows="2" class="input" placeholder="Type instructions or questions..."></textarea>
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Post Content</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:12px;">Active Posted Content</h3>
+          <div id="adminContentList" class="stack" style="gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 5: APPROVAL REQUESTS -->
+      <div id="adminTab-approvals" class="stack hidden">
+        <div class="card">
+          <div class="row-between" style="margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">Review Profile &amp; Registration Requests</h3>
+              <p class="text-xs text-muted">Review student edits, new admissions, and teacher onboarding.</p>
+            </div>
+            <select id="approvalStatusFilter" class="select" style="max-width:180px;">
+              <option value="Pending">Pending Only</option>
+              <option value="All">All Requests</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div id="adminApprovalsList" class="stack" style="gap:12px;"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB: FEE MANAGEMENT (OWNER DASHBOARD & AUTHORIZED TEACHERS ONLY) -->
+      <div id="adminTab-fees" class="stack hidden">
+        <!-- Financial KPI Overview -->
+        <div class="grid-4">
+          <div class="card" style="border-left:4px solid var(--emerald);">
+            <span class="text-xs font-bold text-muted">TOTAL FEES COLLECTED</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem; color:#065f46;" id="feeKpiCollected">₹0</span>
+              <span class="badge badge-green" id="feeKpiPaidCount">0 Paid</span>
+            </div>
+            <p class="text-xs text-muted" id="feeKpiCollectedSub" style="margin-top:4px;">Across all recorded receipts</p>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--rose);">
+            <span class="text-xs font-bold text-muted">TOTAL PENDING FEES</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem; color:#991b1b;" id="feeKpiPending">₹0</span>
+              <span class="badge badge-red" id="feeKpiPendingCount">0 Pending</span>
+            </div>
+            <p class="text-xs text-muted" id="feeKpiPendingSub" style="margin-top:4px;">Unpaid &amp; partial balances</p>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--primary);">
+            <span class="text-xs font-bold text-muted">CASH COLLECTION</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem;" id="feeKpiCash">₹0</span>
+              <span class="badge badge-amber" id="feeKpiCashPct">0%</span>
+            </div>
+            <p class="text-xs text-muted" style="margin-top:4px;">Offline cash receipts</p>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--indigo);">
+            <span class="text-xs font-bold text-muted">UPI COLLECTION</span>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="font-bold" style="font-size:1.5rem; color:var(--indigo);" id="feeKpiUpi">₹0</span>
+              <span class="badge badge-indigo" id="feeKpiUpiPct">0%</span>
+            </div>
+            <p class="text-xs text-muted" id="feeKpiUpiPctSub" style="margin-top:4px;">Digital UPI transfers</p>
+          </div>
+        </div>
+
+        <!-- Cash vs UPI Split Bar & Quick Exports -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <span class="text-xs font-bold text-muted">CASH VS UPI COLLECTION RATIO</span>
+              <div class="row" style="gap:12px; margin-top:2px;">
+                <span class="text-xs font-bold" style="color:#065f46;" id="feeSplitCashLabel">● Cash: ₹0 (0%)</span>
+                <span class="text-xs font-bold" style="color:var(--indigo);" id="feeSplitUpiLabel">● UPI: ₹0 (0%)</span>
+              </div>
+            </div>
+            <div class="row">
+              <button type="button" id="btnExportFeesExcel" class="btn btn-outline btn-sm">📥 Export Fee Excel</button>
+              <button type="button" id="btnPrintFeesPdf" class="btn btn-outline btn-sm">🖨️ Fee PDF Report</button>
+            </div>
+          </div>
+          <div class="split-bar">
+            <div class="split-bar-cash" id="feeSplitBarCash" style="width:50%;"></div>
+            <div class="split-bar-upi" id="feeSplitBarUpi" style="width:50%;"></div>
+          </div>
+        </div>
+
+        <!-- Fee Management Subtabs -->
+        <div class="subtabs">
+          <button type="button" class="subtab-btn active" id="feeSubTabBtn-collect">💳 Record Payment &amp; Invoice</button>
+          <button type="button" class="subtab-btn" id="feeSubTabBtn-history">🧾 Invoices &amp; Payment History</button>
+          <button type="button" class="subtab-btn" id="feeSubTabBtn-reminders">💬 Monthly Reminders &amp; WhatsApp</button>
+          <button type="button" class="subtab-btn" id="feeSubTabBtn-reports">📊 Reports &amp; Audit Log</button>
+        </div>
+
+        <!-- FEE SUBPANEL 1: COLLECT PAYMENT / GENERATE INVOICE -->
+        <div id="feeSubPanel-collect" class="card stack">
+          <div class="row-between">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">Record Fee Payment or Generate Monthly Invoice</h3>
+              <p class="text-xs text-muted">Generates a unique bill ID (<code>RSA-YYYYMMDD-Serial</code>) that parents can track and download online.</p>
+            </div>
+            <span class="badge badge-indigo" id="nextInvoiceIdPreview">Next ID: RSA-YYYYMMDD-001</span>
+          </div>
+
+          <form id="formRecordFee" class="grid-3">
+            <div class="field-group">
+              <label class="field-label">Filter Class</label>
+              <select id="feeFormClassFilter" class="select class-filter-select"></select>
+            </div>
+            <div class="field-group" style="grid-column: span 2;">
+              <label class="field-label">Select Student *</label>
+              <select id="feeFormStudentSelect" class="select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Payment Month *</label>
+              <input type="month" id="feeFormMonth" class="input" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Total Monthly Fee (₹) *</label>
+              <input type="number" id="feeFormTotalAmount" class="input" min="1" step="1" value="800" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Amount Paid Now (₹) *</label>
+              <input type="number" id="feeFormPaidAmount" class="input" min="0" step="1" value="800" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Payment Date *</label>
+              <input type="date" id="feeFormDate" class="input" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Payment Method *</label>
+              <select id="feeFormMethod" class="select" required>
+                <option value="Cash">💵 Cash</option>
+                <option value="UPI">📱 UPI</option>
+                <option value="Unpaid Invoice">📄 Unpaid Monthly Invoice (Due)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">UPI Ref / Transaction Note</label>
+              <input type="text" id="feeFormNote" class="input" placeholder="e.g. UPI Ref 438910 / 1st Installment" />
+            </div>
+            <div style="grid-column:1/-1;" class="row-between">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="feeFormAutoWa" checked />
+                <span>Send automatic WhatsApp confirmation / invoice with tracking ID after saving</span>
+              </label>
+              <div class="row">
+                <span id="feeFormStatusPreview" class="badge badge-green">Status: Paid</span>
+                <button type="submit" class="btn btn-emerald">💾 Save &amp; Generate Receipt</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- FEE SUBPANEL 2: INVOICES & PAYMENT HISTORY -->
+        <div id="feeSubPanel-history" class="card stack hidden">
+          <div class="row-between">
+            <h3 style="font-size:1.05rem; font-weight:800;">Student-Wise Invoices &amp; Payment History</h3>
+            <div class="row">
+              <select id="feeHistClassFilter" class="select class-filter-select" style="width:auto;"></select>
+              <input type="month" id="feeHistMonthFilter" class="input" style="width:auto;" title="Filter by Month" />
+              <select id="feeHistStatusFilter" class="select" style="width:auto;">
+                <option value="All">All Status</option>
+                <option value="Paid">Paid Only</option>
+                <option value="Pending">Pending / Partial</option>
+              </select>
+              <input type="text" id="feeHistSearchInput" class="input" placeholder="Search RSA-ID or Student..." style="max-width:200px;" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Student</th>
+                  <th>Month</th>
+                  <th>Total</th>
+                  <th>Paid</th>
+                  <th>Due</th>
+                  <th>Method &amp; Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminFeeHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- FEE SUBPANEL 3: AUTOMATIC MONTHLY REMINDERS & WHATSAPP -->
+        <div id="feeSubPanel-reminders" class="stack hidden">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h3 style="font-size:1.05rem; font-weight:800;">Automatic Monthly Fee Reminders (Unpaid / Pending Students)</h3>
+                <p class="text-xs text-muted">Automatically identifies students with unpaid or partial fees for the selected month. Students marked <strong>Paid</strong> are automatically excluded.</p>
+              </div>
+              <div class="row">
+                <div class="field-group" style="min-width:140px;">
+                  <label class="field-label">Target Month</label>
+                  <input type="month" id="remTargetMonth" class="input" />
+                </div>
+                <div class="field-group" style="min-width:140px;">
+                  <label class="field-label">Filter Class</label>
+                  <select id="remClassFilter" class="select class-filter-select"></select>
+                </div>
+                <button type="button" id="btnBulkGenerateInvoices" class="btn btn-outline btn-sm" style="align-self:flex-end;">📄 Generate Unpaid Invoices</button>
+                <button type="button" id="btnSendBulkFeeReminders" class="btn btn-emerald btn-sm" style="align-self:flex-end;">💬 Send Selected Reminders</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:36px;"><input type="checkbox" id="remSelectAllCheckbox" checked /></th>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Month</th>
+                    <th>Fee Status</th>
+                    <th>Due Amount</th>
+                    <th>Guardian WhatsApp</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFeeRemindersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- WhatsApp Templates & Official Business Cloud API Configuration -->
+          <div class="grid-2">
+            <div class="card stack">
+              <h3 style="font-size:1rem; font-weight:800;">✏️ Customizable WhatsApp Message Templates</h3>
+              <p class="text-xs text-muted">Placeholders: <code>{ParentName}</code>, <code>{StudentName}</code>, <code>{StudentID}</code>, <code>{Class}</code>, <code>{Month}</code>, <code>{InvoiceId}</code>, <code>{AmountPaid}</code>, <code>{DueAmount}</code>, <code>{Method}</code>, <code>{Date}</code></p>
+              <form id="formWaTemplates" class="stack" style="gap:10px;">
+                <div class="field-group">
+                  <label class="field-label">1. Payment Confirmation &amp; Receipt Delivery Template</label>
+                  <textarea id="tplWaReceipt" rows="4" class="input"></textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">2. Monthly Fee Invoice Template</label>
+                  <textarea id="tplWaInvoice" rows="4" class="input"></textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">3. Pending Fee Reminder Template</label>
+                  <textarea id="tplWaReminder" rows="4" class="input"></textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Message Templates</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card stack">
+              <h3 style="font-size:1rem; font-weight:800;">🔌 Official WhatsApp Business Cloud API &amp; Delivery Log</h3>
+              <p class="text-xs text-muted">Connect your Meta WhatsApp Business Cloud API for automated background delivery, or use instant WhatsApp Web/App links.</p>
+              <form id="formWaApiConfig" class="stack" style="gap:10px;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                  <input type="checkbox" id="waApiEnabled" />
+                  <span>Enable Official WhatsApp Business Cloud API (Graph API)</span>
+                </label>
+                <div class="field-group">
+                  <label class="field-label">WhatsApp Phone Number ID</label>
+                  <input type="text" id="waPhoneNumberId" class="input" placeholder="e.g. 109827364519283" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Permanent System User Access Token</label>
+                  <input type="password" id="waAccessToken" class="input" placeholder="EAAG..." />
+                </div>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button type="submit" class="btn btn-outline btn-sm">Save API Settings</button>
+                </div>
+              </form>
+
+              <div style="margin-top:6px;">
+                <h4 class="text-xs font-bold text-muted" style="margin-bottom:6px;">NOTIFICATION HISTORY &amp; DELIVERY STATUS</h4>
+                <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Student</th>
+                        <th>Type</th>
+                        <th>Channel</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminWaLogsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEE SUBPANEL 4: MONTHLY REPORTS & SECURITY AUDIT LOG -->
+        <div id="feeSubPanel-reports" class="stack hidden">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h3 style="font-size:1.05rem; font-weight:800;">Monthly Fee Collection &amp; Cash vs UPI Report</h3>
+                <p class="text-xs text-muted">Month-by-month breakdown of total collected, pending dues, Cash vs UPI split.</p>
+              </div>
+              <div class="row">
+                <button type="button" id="btnExportMonthlyFeeCsv" class="btn btn-primary btn-sm">📥 Monthly Excel (.CSV)</button>
+                <button type="button" id="btnPrintMonthlyFeePdf" class="btn btn-outline btn-sm">🖨️ Monthly PDF Report</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Billing Month</th>
+                    <th>Invoices</th>
+                    <th>Total Billed</th>
+                    <th>Collected (₹)</th>
+                    <th>Cash (₹)</th>
+                    <th>UPI (₹)</th>
+                    <th>Pending Dues (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMonthlyFeeReportBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">🛡️ Payment Security Audit Log</h3>
+              <p class="text-xs text-muted">Immutable trail showing who recorded, updated, or voided each payment transaction.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Invoice ID</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                    <th>Recorded / Modified By</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFeeAuditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 6: REPORTS & EXPORTS -->
+      <div id="adminTab-reports" class="stack hidden">
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">Daily Attendance</h3>
+            <p class="text-xs text-muted" style="margin-bottom:14px;">Export class attendance and homework logs.</p>
+            <div class="row">
+              <button type="button" id="repExportAttCsv" class="btn btn-primary btn-sm">📥 Excel (.CSV)</button>
+              <button type="button" id="repPrintAttPdf" class="btn btn-outline btn-sm">🖨️ PDF Report</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">Academic Tests</h3>
+            <p class="text-xs text-muted" style="margin-bottom:14px;">Download comprehensive test scores across chapters.</p>
+            <div class="row">
+              <button type="button" id="repExportTestsCsv" class="btn btn-primary btn-sm">📥 Excel (.CSV)</button>
+              <button type="button" id="repPrintTestsPdf" class="btn btn-outline btn-sm">🖨️ PDF Report</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">Student Directory</h3>
+            <p class="text-xs text-muted" style="margin-bottom:14px;">Export full student contacts and enrolled subjects.</p>
+            <div class="row">
+              <button type="button" id="repExportStudentsCsv" class="btn btn-primary btn-sm">📥 Excel (.CSV)</button>
+              <button type="button" id="repPrintStudentsPdf" class="btn btn-outline btn-sm">🖨️ PDF Report</button>
+            </div>
+          </div>
+
+          <div class="card" id="repFeeHubCard">
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">Tuition Fee Collection</h3>
+            <p class="text-xs text-muted" style="margin-bottom:14px;">Export all fee receipts, pending dues &amp; Cash/UPI logs.</p>
+            <div class="row">
+              <button type="button" id="repExportFeesCsv" class="btn btn-emerald btn-sm">📥 Excel (.CSV)</button>
+              <button type="button" id="repPrintFeesPdf" class="btn btn-outline btn-sm">🖨️ PDF Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 7: TEACHERS & PERMISSIONS -->
+      <div id="adminTab-teachers" class="stack hidden">
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">Faculty Accounts, Class/Subject Assignment &amp; Permissions</h3>
+              <p class="text-xs text-muted">Only the Owner (<code>Rs1234</code>) can manage faculty. Teachers can only view and mark attendance for their assigned classes &amp; subjects, and cannot approve requests unless you enable <strong>Approve Requests</strong> below.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teacher Name</th>
+                  <th>Assigned Classes</th>
+                  <th>Assigned Subjects</th>
+                  <th>Feature Permissions</th>
+                  <th>Credentials</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTeachersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 8: SETTINGS -->
+      <div id="adminTab-settings" class="stack hidden">
+        <div class="card">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:14px;">Portal Customization &amp; Owner Credentials</h3>
+          <form id="formSettings" class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Academy Portal Name</label>
+              <input type="text" id="setPortalName" class="input" value="RsAcademy" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Academy Tagline</label>
+              <input type="text" id="setTagline" class="input" value="Mathematics Revolution • Udaipur Study Center" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Owner Login ID</label>
+              <input type="text" id="setAdminId" class="input" value="Rs1234" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Owner Password</label>
+              <input type="text" id="setAdminPass" class="input" value="Rs1234" required />
+            </div>
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Custom Logo Image (Optional)</label>
+              <input type="file" id="logoFileInput" class="input" accept="image/*" />
+            </div>
+            <div style="grid-column:1/-1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PERMANENT DATA SAFEGUARD & BACKUP HUB -->
+        <div class="card stack" style="border-color:#cbd5e1; background:#f8fafc;">
+          <div class="row-between">
+            <div>
+              <span class="badge badge-green" style="margin-bottom:4px;">🛡️ PERMANENT DATA SAFEGUARD</span>
+              <h3 style="font-size:1.05rem; font-weight:800;">Database Backup, Restore &amp; Update Protection</h3>
+              <p class="text-xs text-muted">When you push new website code or updates to Netlify, all your registered students, attendance logs, and test scores remain safely preserved in Google Firebase Cloud and browser storage. You can also download a complete offline JSON backup anytime.</p>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:6px;">
+            <div class="item-box" style="background:#ffffff;">
+              <span class="text-xs font-bold text-muted">LIVE SAVED RECORDS</span>
+              <div class="row" style="gap:6px; margin-top:8px; flex-wrap:wrap;">
+                <span class="badge badge-indigo" id="backupStatStudents">0 Students</span>
+                <span class="badge badge-teal" id="backupStatAttendance">0 Attendance</span>
+                <span class="badge badge-amber" id="backupStatTests">0 Tests</span>
+                <span class="badge badge-slate" id="backupStatTeachers">0 Faculty</span>
+              </div>
+            </div>
+            <div class="item-box" style="background:#ffffff; display:flex; flex-direction:column; justify-content:center; gap:6px;">
+              <button type="button" id="btnDownloadBackupJson" class="btn btn-emerald btn-sm">💾 Download Full Academy Backup (.JSON)</button>
+              <span class="text-xs text-muted" style="text-align:center;">1-click offline backup of all data</span>
+            </div>
+            <div class="item-box" style="background:#ffffff; display:flex; flex-direction:column; justify-content:center; gap:6px;">
+              <input type="file" id="inputRestoreBackupFile" accept=".json" class="hidden" />
+              <button type="button" id="btnRestoreBackupJson" class="btn btn-outline btn-sm">📂 Restore Database From File</button>
+              <span class="text-xs text-muted" style="text-align:center;">Upload backup file to recover records</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       MODALS
+       ==================================================================== -->
+  <!-- TEACHER LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="row-between" style="margin-bottom:16px;">
+        <div class="row" style="gap:8px;">
+          <div class="brand-logo-slot" style="width:36px; height:36px;"></div>
+          <h3 style="font-size:1.15rem; font-weight:800;">Faculty Login</h3>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseLoginModal">✕</button>
+      </div>
+
+      <div id="loginErrorMsg" class="card hidden" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b; padding:8px 12px; font-size:0.8rem; margin-bottom:12px;"></div>
+
+      <form id="formAdminLogin" class="stack" style="gap:12px;">
+        <div class="field-group">
+          <label class="field-label">Admin / Teacher ID</label>
+          <input type="text" id="loginAdminId" class="input" placeholder="Owner: Rs1234 or your Teacher ID" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input type="password" id="loginAdminPass" class="input" placeholder="Owner: Rs1234" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Login to Dashboard</button>
+      </form>
+
+      <div class="row-between" style="margin-top:14px; font-size:0.78rem;">
+        <button type="button" id="btnForgotPass" style="background:none; border:none; color:var(--indigo); font-weight:700; cursor:pointer;">Forgot Password?</button>
+        <button type="button" id="btnGoTeacherReg" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">Register Faculty</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgotPassModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h3 style="font-size:1.05rem; font-weight:800;">Reset Teacher Password</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseForgotModal">✕</button>
+      </div>
+      <p class="text-xs text-muted" style="margin-bottom:14px;">Submit your registered Login ID and WhatsApp number. The owner (<code>Rs1234</code>) will review and update your credentials.</p>
+      <form id="formForgotPass" class="stack" style="gap:10px;">
+        <div class="field-group">
+          <label class="field-label">Your Teacher Login ID *</label>
+          <input type="text" id="fpLoginId" class="input" required placeholder="e.g. teach1" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Registered WhatsApp (with 91) *</label>
+          <input type="tel" id="fpWa" class="input" required placeholder="e.g. 919876543210" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Requested New Password *</label>
+          <input type="text" id="fpNewPass" class="input" required placeholder="Choose a new password" />
+        </div>
+        <button type="submit" class="btn btn-amber" style="width:100%; margin-top:6px;">Submit Reset Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BULK WHATSAPP MODAL -->
+  <div id="bulkWaModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:760px;">
+      <div class="row-between" style="margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:800;">Bulk WhatsApp Daily Update Sender</h3>
+          <p class="text-xs text-muted" id="bulkWaSubtitle">Review daily message template and send to parents with 1 tap.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseBulkWa">✕</button>
+      </div>
+
+      <div class="card" style="background:#f8fafc; border-color:#cbd5e1; margin-bottom:14px;">
+        <span class="text-xs font-bold text-muted">PREVIEW OF MESSAGE TEMPLATE</span>
+        <pre id="bulkWaTemplatePreview" style="white-space:pre-wrap; font-size:0.78rem; font-family:monospace; margin-top:6px; color:#1e293b;"></pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Attendance</th>
+              <th>Parent WhatsApp</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bulkWaTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL INVOICE / RECEIPT PREVIEW & PDF MODAL -->
+  <div id="invoicePreviewModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 style="font-size:1.1rem; font-weight:800;">Official Tuition Fee Receipt / Invoice</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseInvoiceModal">✕</button>
+      </div>
+      <div id="invoicePreviewContent"></div>
+      <div class="row-between" style="margin-top:16px;">
+        <button type="button" class="btn btn-emerald btn-sm" id="btnModalSendWaInvoice">💬 Send on WhatsApp</button>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="btnModalPrintPdfInvoice">🖨️ Download / Print PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE PREVIEW MODAL -->
+  <div id="imagePreviewModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:720px; text-align:center;">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 id="imagePreviewTitle" style="font-size:1.05rem; font-weight:800;">Worksheet Preview</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseImageModal">✕</button>
+      </div>
+      <img id="imagePreviewEl" src="" alt="Study Material" style="max-width:100%; max-height:70vh; border-radius:var(--radius-md); border:1px solid var(--border);" />
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG MODAL -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:380px;">
+      <h3 id="confirmTitle" style="font-size:1.05rem; font-weight:800; margin-bottom:8px;">Are you sure?</h3>
+      <p id="confirmMsg" class="text-sm text-muted" style="margin-bottom:16px;">This action cannot be undone.</p>
+      <div class="row" style="justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnConfirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotice">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- INSTALL APP MODAL (ANDROID / IPHONE / DESKTOP) -->
+  <div id="installAppModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="row-between" style="margin-bottom:14px;">
+        <div class="row" style="gap:10px;">
+          <div class="brand-logo-slot" style="width:40px; height:40px;"></div>
+          <div>
+            <h3 style="font-size:1.1rem; font-weight:800;">Install RsAcademy App</h3>
+            <p class="text-xs text-muted">Full-screen mobile &amp; desktop app experience</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseInstallModal">✕</button>
+      </div>
+
+      <div id="nativeInstallPromptBox" class="card hidden" style="background:#f0fdf4; border-color:#86efac; margin-bottom:14px; text-align:center;">
+        <p class="text-sm font-bold" style="color:#065f46; margin-bottom:8px;">Ready for 1-Tap Installation on Your Device!</p>
+        <button type="button" id="btnTriggerNativeInstall" class="btn btn-emerald" style="width:100%;">📲 Install RsAcademy Now</button>
+      </div>
+
+      <div id="inAppBrowserNotice" class="card hidden" style="background:#fffbeb; border-color:#fcd34d; margin-bottom:14px;">
+        <div class="font-bold text-sm" style="color:#92400e; margin-bottom:4px;">⚠️ Opened Inside WhatsApp / In-App Browser</div>
+        <p class="text-xs text-muted" style="margin-bottom:8px;">In-app browsers block app installation. Copy the link below and open it in <strong>Google Chrome</strong> (Android) or <strong>Safari</strong> (iPhone):</p>
+        <button type="button" id="btnCopyAppUrl" class="btn btn-amber btn-sm" style="width:100%;">📋 Copy Website Link</button>
+      </div>
+
+      <div id="iframePreviewNotice" class="card hidden" style="background:#eef2ff; border-color:#c7d2fe; margin-bottom:14px;">
+        <div class="font-bold text-sm" style="color:#3730a3; margin-bottom:4px;">ℹ️ You Are Currently in Preview Mode</div>
+        <p class="text-xs text-muted">Browsers do not allow installing apps from inside a preview window. Open your live link (<strong>priyanshu92-code.github.io/rsacademy</strong>) in Chrome or Safari to install.</p>
+      </div>
+
+      <div class="stack" style="gap:10px;">
+        <div class="item-box">
+          <div class="font-bold text-sm" style="margin-bottom:4px;">🤖 Android (Chrome / Edge)</div>
+          <p class="text-xs text-muted">Tap the <strong>⋮ (3 dots)</strong> menu in the top-right corner of Chrome, then tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+        </div>
+        <div class="item-box">
+          <div class="font-bold text-sm" style="margin-bottom:4px;">🍎 iPhone / iPad (Safari)</div>
+          <p class="text-xs text-muted">Tap the <strong>Share icon (⬆️)</strong> at the bottom of Safari, scroll down, and tap <strong>"Add to Home Screen"</strong>.</p>
+        </div>
+        <div class="item-box">
+          <div class="font-bold text-sm" style="margin-bottom:4px;">💻 Windows / Mac Computer (Chrome / Edge)</div>
+          <p class="text-xs text-muted">Click the <strong>⋮ (3 dots)</strong> menu in the top-right corner → <strong>Cast, save, and share</strong> → <strong>Install page as app...</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="stack" style="gap:4px;">
+      <div id="footerBrandCopy">© 2026 RsAcademy • Udaipur Study Center</div>
+      <div class="font-bold" style="color:var(--indigo);">Developed by Priyanshu Baidya</div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       APPLICATION JAVASCRIPT
+       ==================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. CONSTANTS, LOGO SVG & DEFAULT ROSTERS
+       ------------------------------------------------------------------------ */
+    const CLASSES = ['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
+    const ACADEMY_SUBJECTS = ['Mathematics', 'Science', 'English', 'Social Science', 'Physics', 'Chemistry', 'Biology', 'Bengali'];
+
+    const DEFAULT_SETTINGS = {
+      portalName: 'RsAcademy',
+      tagline: 'Mathematics Revolution • Udaipur Study Center',
+      adminId: 'Rs1234',
+      adminPass: 'Rs1234',
+      customLogo: '',
+      waApiEnabled: false,
+      waPhoneNumberId: '',
+      waAccessToken: '',
+      waTplReceipt: `Hello {ParentName} Ji,\n\n*RsAcademy — Fee Payment Receipt*\n*Receipt / Invoice ID*: {InvoiceId}\n*Student*: {StudentName} ({StudentID})\n*Class*: {Class} | *Month*: {Month}\n*Amount Paid*: ₹{AmountPaid}\n*Balance Due*: ₹{DueAmount}\n*Payment Mode*: {Method}\n*Date*: {Date}\n\nTrack & download your PDF receipt anytime on our Parent Portal using ID *{InvoiceId}*.\nThank you! RsAcademy`,
+      waTplInvoice: `Hello {ParentName} Ji,\n\n*RsAcademy — Monthly Tuition Fee Invoice*\n*Invoice ID*: {InvoiceId}\n*Student*: {StudentName} ({StudentID})\n*Class*: {Class} | *Billing Month*: {Month}\n*Total Fee Due*: ₹{DueAmount}\n\nView & download your PDF invoice on our Parent Portal using ID *{InvoiceId}*.\nThank you! RsAcademy`,
+      waTplReminder: `Hello {ParentName} Ji,\n\n*RsAcademy — Gentle Fee Reminder*\n*Invoice ID*: {InvoiceId}\n*Student*: {StudentName} ({StudentID})\n*Class*: {Class} | *Month*: {Month}\n*Pending Balance*: ₹{DueAmount}\n\nKindly clear the pending tuition fee at your earliest convenience. View invoice details on our Parent Portal using ID *{InvoiceId}*.\nThank you! RsAcademy`
+    };
+
+    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="195" fill="#fcd34d" stroke="#111827" stroke-width="10"/>
+      <circle cx="200" cy="200" r="176" fill="none" stroke="#111827" stroke-width="4"/>
+      <path id="topCurve" d="M 50,200 A 150,150 0 0,1 350,200" fill="none"/>
+      <text font-family="-apple-system, sans-serif" font-weight="900" font-size="28" fill="#111827" letter-spacing="14">
+        <textPath href="#topCurve" startOffset="50%" text-anchor="middle">MATHEMATICS</textPath>
+      </text>
+      <path id="botCurve" d="M 50,200 A 150,150 0 0,0 350,200" fill="none"/>
+      <text font-family="-apple-system, sans-serif" font-weight="900" font-size="28" fill="#111827" letter-spacing="12">
+        <textPath href="#botCurve" startOffset="50%" text-anchor="middle">STUDY CENTER</textPath>
+      </text>
+      <text x="200" y="152" font-family="-apple-system, sans-serif" font-weight="800" font-size="16" fill="#111827" text-anchor="middle" letter-spacing="5">REVOLUTION</text>
+      <text x="200" y="214" font-family="-apple-system, sans-serif" font-weight="900" font-size="46" fill="#111827" text-anchor="middle" font-style="italic">RsAcademy</text>
+      <rect x="105" y="235" width="190" height="30" rx="6" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+      <text x="200" y="256" font-family="-apple-system, sans-serif" font-weight="900" font-size="17" fill="#111827" text-anchor="middle" letter-spacing="3">UDAIPUR</text>
+    </svg>`;
+
+    const DEFAULT_TEACHERS = [
+      {
+        id: 'T-MATH-1',
+        name: 'Head Faculty',
+        subject: 'Mathematics',
+        subjects: ['Mathematics'],
+        phone: '919876543210',
+        loginId: 'teach1',
+        password: 'password123',
+        assignedClasses: ['Class 7', 'Class 8'],
+        permissions: { att: true, tests: true, content: true, approvals: false, students: false, fees: false },
+        status: 'Approved'
+      }
+    ];
+
+    const DEFAULT_STUDENTS = [
+      { id: 'RSA-701', name: 'ANUPAMA DAS', batch: 'Class 7', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-702', name: 'ANUSHKA MAJUMDER', batch: 'Class 7', subjects: ['Mathematics', 'English'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-703', name: 'HASINA BEGAM', batch: 'Class 7', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-704', name: 'JAMAL HOSSEN', batch: 'Class 7', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-705', name: 'KUSHAN DAS', batch: 'Class 7', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-706', name: 'PARASMITA DAS', batch: 'Class 7', subjects: ['Mathematics', 'Science', 'English'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-707', name: 'RUPAK MIAH', batch: 'Class 7', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-708', name: 'SANIYA BEGAM', batch: 'Class 7', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-709', name: 'SHRESTHA ROY', batch: 'Class 7', subjects: ['Mathematics', 'English'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-710', name: 'SUJAY DAS', batch: 'Class 7', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-711', name: 'SUPRADIP SAHA', batch: 'Class 7', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-712', name: 'TRISHA SHIL', batch: 'Class 7', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-801', name: 'NEHA MAJUMDER', batch: 'Class 8', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-802', name: 'NILOVNEE ROY DEBNATH', batch: 'Class 8', subjects: ['Mathematics', 'Science', 'English'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-803', name: 'PRITI KARMAKAR', batch: 'Class 8', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-804', name: 'SANDIP BHOWMIK', batch: 'Class 8', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-805', name: 'SARUJIT DAS', batch: 'Class 8', subjects: ['Mathematics'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-806', name: 'SUBANITA MAJUMDER', batch: 'Class 8', subjects: ['Mathematics', 'Science', 'English'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' },
+      { id: 'RSA-807', name: 'SUBHA DEBNATH', batch: 'Class 8', subjects: ['Mathematics', 'Science'], parentName: '', parentWhatsapp: '', studentPhone: '', schoolName: '', dob: '', address: '' }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. GLOBAL APPLICATION STATE
+       ------------------------------------------------------------------------ */
+    const state = {
+      currentView: 'parent',
+      currentAdminTab: 'attendance',
+      currentFeeSubTab: 'collect',
+      isAdmin: false,
+      currentUser: null,
+      selectedParentStudentId: 'RSA-701',
+      selectedStudentPortalId: 'RSA-701',
+      activeModalInvoiceId: null,
+      cloudMode: false,
+      settings: { ...DEFAULT_SETTINGS },
+      students: [...DEFAULT_STUDENTS],
+      attendance: [],
+      tests: [],
+      content: [],
+      requests: [],
+      teachers: [...DEFAULT_TEACHERS],
+      fees: [],
+      feeAudit: [],
+      waLogs: [],
+      draftAttendance: {}
+    };
+
+    let fsDb = null;
+    let deferredInstallPrompt = null;
+
+    // Capture Android/Chrome/Desktop PWA install prompt as early as possible
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const box = document.getElementById('nativeInstallPromptBox');
+      if (box) box.classList.remove('hidden');
+      const btn = document.getElementById('btnInstallApp');
+      if (btn) btn.textContent = '📲 Install App';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const box = document.getElementById('nativeInstallPromptBox');
+      if (box) box.classList.add('hidden');
+      const modal = document.getElementById('installAppModal');
+      if (modal) modal.classList.add('hidden');
+      const btn = document.getElementById('btnInstallApp');
+      if (btn) btn.textContent = '✅ App Installed';
+      if (typeof showToast === 'function') {
+        showToast('RsAcademy App installed on your home screen!', 'success');
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       3. FIREBASE FIRESTORE INTEGRATION WITH LOCAL FALLBACK
+       ------------------------------------------------------------------------ */
+// ... existing code ... -->
+    function updateBackupStats() {
+      const sEl = document.getElementById('backupStatStudents');
+      if (!sEl) return;
+      sEl.textContent = `${state.students.length} Students`;
+      document.getElementById('backupStatAttendance').textContent = `${state.attendance.length} Attendance`;
+      document.getElementById('backupStatTests').textContent = `${state.tests.length} Tests`;
+      document.getElementById('backupStatTeachers').textContent = `${state.teachers.length} Faculty`;
+    }
+
+    function generateRsAcademyPngIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const c = size / 2;
+
+      // Gold circular background & dark border
+      ctx.fillStyle = '#fcd34d';
+      ctx.beginPath();
+      ctx.arc(c, c, c * 0.96, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.lineWidth = Math.max(3, size * 0.035);
+      ctx.strokeStyle = '#111827';
+      ctx.stroke();
+
+      ctx.lineWidth = Math.max(1.5, size * 0.012);
+      ctx.beginPath();
+      ctx.arc(c, c, c * 0.85, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Top & bottom arc labels
+      ctx.fillStyle = '#111827';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `900 ${Math.round(size * 0.075)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText('MATHEMATICS', c, size * 0.25);
+
+      ctx.font = `800 ${Math.round(size * 0.052)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText('REVOLUTION', c, size * 0.36);
+
+      // Center RsAcademy wordmark
+      ctx.font = `italic 900 ${Math.round(size * 0.145)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText('RsAcademy', c, size * 0.51);
+
+      // Udaipur pill badge
+      const pillW = size * 0.52;
+      const pillH = size * 0.105;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(c - pillW / 2, size * 0.61, pillW, pillH);
+      ctx.lineWidth = Math.max(1.5, size * 0.01);
+      ctx.strokeRect(c - pillW / 2, size * 0.61, pillW, pillH);
+
+      ctx.fillStyle = '#111827';
+      ctx.font = `900 ${Math.round(size * 0.058)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText('UDAIPUR', c, size * 0.61 + pillH / 2);
+
+      ctx.font = `900 ${Math.round(size * 0.062)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText('STUDY CENTER', c, size * 0.80);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function setupPwaManifestAndIcons() {
+      try {
+        const icon192 = generateRsAcademyPngIcon(192);
+        const icon512 = generateRsAcademyPngIcon(512);
+        document.getElementById('dynamicAppleIcon').href = icon192;
+
+        const cleanStartUrl = window.location.href.split('#')[0];
+        const manifest = {
+          id: window.location.pathname || '/',
+          name: `${state.settings.portalName || 'RsAcademy'} — Tuition & Fee Portal`,
+          short_name: state.settings.portalName || 'RsAcademy',
+          start_url: cleanStartUrl,
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#f8fafc',
+          theme_color: '#f59e0b',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const manifestDataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        document.getElementById('dynamicManifestLink').href = manifestDataUri;
+      } catch (e) {
+        console.warn('Manifest generation note:', e);
+      }
+    }
+
+    // Initialize manifest immediately so Chrome/Edge detects PWA installability on first parse
+    setupPwaManifestAndIcons();
+
+    /* ------------------------------------------------------------------------
+       17. NAVIGATION & MASTER RENDER
+       ------------------------------------------------------------------------ */
+// ... existing code ... -->
+      // Install App Modal & Direct 1-Tap Trigger
+      document.getElementById('btnInstallApp').onclick = async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+          }
+          return;
+        }
+        const ua = navigator.userAgent || '';
+        const isInApp = /WhatsApp|FBAN|FBAV|Instagram|Line/i.test(ua);
+        const isIframe = window.self !== window.top;
+        document.getElementById('inAppBrowserNotice')?.classList.toggle('hidden', !isInApp);
+        document.getElementById('iframePreviewNotice')?.classList.toggle('hidden', !isIframe);
+        document.getElementById('installAppModal').classList.remove('hidden');
+      };
+      document.getElementById('btnCloseInstallModal').onclick = () => document.getElementById('installAppModal').classList.add('hidden');
+// ... existing code ... -->
